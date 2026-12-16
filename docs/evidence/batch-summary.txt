@@ -1,0 +1,28 @@
+runs: 10  env: a2a-sdk 0.3.26, boto3 1.45.0, model us.amazon.nova-2-lite-v1:0, strands-agents 1.70.0
+course written: 10 of 10
+remote failures: 0 of 10
+rounds per run: {1: 10}
+passed in round 1: 10 of 10
+judge replies with a JSON verdict: 10 of 10
+verdicts: pass 10 of 10, fail 0 of 10, error 0 of 10
+researcher calls: 10, web_search calls: 10, runs with no search: 0
+failed web_search calls: 0
+course has one H1 first: 10 of 10
+course H2 sections: min 5, max 10
+course characters: min 4742, median 5910.0, max 7572
+total s per run: min 10.1, median 12.4, max 17.3
+researcher s per call: n 10, min 3.0, median 4.5, max 10.7
+judge s per call: n 10, min 1.0, median 1.2, max 1.6
+content_builder s per call: n 10, min 4.8, median 6.2, max 8.4
+total s, one-round runs with a course: n 10, median 12.4
+per run:
+  Curling                                          rep 1    12.6 s  verdicts ['pass']  json [True]  searches ["'Curling'"]  course 5871
+  History of coffee                                rep 1    12.6 s  verdicts ['pass']  json [True]  searches ["'History of coffee'"]  course 5331
+  Create a course about the history of the bicycle rep 1    17.3 s  verdicts ['pass']  json [True]  searches ["'history of the bicycle'"]  course 7572
+  Photosynthesis                                   rep 1    10.2 s  verdicts ['pass']  json [True]  searches ["'Photosynthesis'"]  course 5789
+  The Roman Empire                                 rep 1    11.5 s  verdicts ['pass']  json [True]  searches ["'The Roman Empire'"]  course 6006
+  Curling                                          rep 2    12.3 s  verdicts ['pass']  json [True]  searches ["'Curling'"]  course 5949
+  History of coffee                                rep 2    11.2 s  verdicts ['pass']  json [True]  searches ["'History of coffee'"]  course 5631
+  Create a course about the history of the bicycle rep 2    14.8 s  verdicts ['pass']  json [True]  searches ["'history of the bicycle'"]  course 7210
+  Photosynthesis                                   rep 2    10.1 s  verdicts ['pass']  json [True]  searches ["'Photosynthesis'"]  course 4742
+  The Roman Empire                                 rep 2    14.3 s  verdicts ['pass']  json [True]  searches ["'The Roman Empire'"]  course 6427

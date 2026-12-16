@@ -1,0 +1,12 @@
+infra/local.sh up stub
+UI: http://localhost:8200
+cd agents && JUDGE_URL=http://localhost:$((8200+12))/ python3 orchestrator.py Curling
+status=Status.COMPLETED total_s=19.6 order=['researcher', 'judge', 'researcher', 'judge', 'researcher', 'judge']
+  researcher          4.3 s
+  judge               0.8 s  round=1 verdict=fail reply='```json\n{\n  "status": "fail",\n  "feedback": "Add more detail on the rules."\n}\n```'
+  researcher          4.5 s
+  judge               0.4 s  round=2 verdict=fail reply='```json\n{"status": "fail", "feedback": "Add more detail on the rules."}\n```'
+  researcher          8.4 s
+  judge               0.6 s  round=3 verdict=fail reply='```json\n{"status": "fail", "feedback": "Add more detail on the rules."}\n```'
+
+(no course: the judge never passed the research)

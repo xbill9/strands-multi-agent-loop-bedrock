@@ -1,0 +1,9 @@
+# Install: make install (into the active python3, no venv).
+strands-agents[a2a]>=1.70.0
+a2a-sdk>=0.3.26,<0.4  # released Strands supports only a2a-sdk 0.3
+boto3
+botocore[crt]  # reads the credentials aws login writes
+fastapi
+httpx
+uvicorn
+ruff
