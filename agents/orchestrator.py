@@ -7,7 +7,8 @@ as one Strands graph over three agents, each on its own A2A server.
 The pass edge from the researcher hands the research itself to the builder;
 the builder runs once the judge passes, or never if every round fails.
 
-AGENTS=a2a (default) calls the agents on localhost:8201-8203 over A2A (PORT_BASE moves them).
+AGENTS=a2a (default) calls the agents on localhost:8201-8203 over A2A (PORT_BASE moves them);
+<NAME>_ARN (e.g. RESEARCHER_ARN) calls that agent on Bedrock AgentCore Runtime instead, signed with SigV4.
 AGENTS=local builds the same three agents in this process instead.
 """
 
@@ -26,11 +27,16 @@ A2A_TIMEOUT = float(os.environ.get("A2A_TIMEOUT", "300"))
 
 
 def remote(name: str):
-    """A remote agent at <NAME>_URL, default localhost on its port."""
+    """A remote agent: on AgentCore Runtime if <NAME>_ARN is set, else at <NAME>_URL, default localhost on its port."""
     import httpx
     from a2a.client import ClientConfig
     from strands.agent.a2a_agent import A2AAgent
 
+    arn = os.environ.get(f"{name.upper()}_ARN")
+    if arn:
+        from agentcore import runtime_agent
+
+        return runtime_agent(name, arn, A2A_TIMEOUT)
     url = os.environ.get(f"{name.upper()}_URL", f"http://localhost:{PORTS[name]}/")
     http = httpx.AsyncClient(timeout=A2A_TIMEOUT)
     return A2AAgent(

@@ -1,0 +1,28 @@
+runs: 10  env: a2a-sdk 0.3.26, boto3 1.45.0, model us.amazon.nova-2-lite-v1:0, strands-agents 1.70.0
+course written: 10 of 10
+remote failures: 0 of 10
+rounds per run: {1: 9, 2: 1}
+passed in round 1: 9 of 10
+judge replies with a JSON verdict: 11 of 11
+verdicts: pass 10 of 11, fail 1 of 11, error 0 of 11
+researcher calls: 11, web_search calls: 18, runs with no search: 0
+failed web_search calls: 0
+course has one H1 first: 10 of 10
+course H2 sections: min 5, max 12
+course characters: min 4297, median 7063.5, max 11327
+total s per run: min 14.5, median 18.9, max 34.5
+researcher s per call: n 11, min 4.1, median 6.3, max 14.2
+judge s per call: n 11, min 1.4, median 2.8, max 3.8
+content_builder s per call: n 10, min 5.9, median 7.8, max 14.4
+total s, one-round runs with a course: n 9, median 18.7
+per run:
+  Curling                                          rep 1    15.7 s  verdicts ['pass']  json [True]  searches ["'Curling'"]  course 4297
+  History of coffee                                rep 1    15.0 s  verdicts ['pass']  json [True]  searches ["'History of coffee'"]  course 4677
+  Create a course about the history of the bicycle rep 1    19.8 s  verdicts ['pass']  json [True]  searches ["'history of the bicycle'"]  course 6918
+  Photosynthesis                                   rep 1    15.4 s  verdicts ['pass']  json [True]  searches ["'Photosynthesis'"]  course 7209
+  The Roman Empire                                 rep 1    20.1 s  verdicts ['pass']  json [True]  searches ["'The Roman Empire'"]  course 10086
+  Curling                                          rep 2    34.5 s  verdicts ['fail', 'pass']  json [True, True]  searches ["'Curling'", "'curling course design learning objectives structure target audience assessment methods resources detailed content pedagogical approach'", "'curling educational curriculum design'", "'designing educational courses for sports like curling'", "'educational curriculum design for sports instruction curling'", "'how to design a curling course or curriculum'", "'sports curriculum design principles'", "'sports education curriculum design models'", "'design principles for sports curriculum development'"]  course 9851
+  History of coffee                                rep 2    23.9 s  verdicts ['pass']  json [True]  searches ["'History of coffee'"]  course 11327
+  Create a course about the history of the bicycle rep 2    19.0 s  verdicts ['pass']  json [True]  searches ["'history of the bicycle'"]  course 6668
+  Photosynthesis                                   rep 2    14.5 s  verdicts ['pass']  json [True]  searches ["'Photosynthesis'"]  course 5719
+  The Roman Empire                                 rep 2    18.7 s  verdicts ['pass']  json [True]  searches ["'The Roman Empire'"]  course 7438

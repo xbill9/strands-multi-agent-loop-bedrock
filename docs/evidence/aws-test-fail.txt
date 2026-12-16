@@ -1,0 +1,10 @@
+cd agents && env RESEARCHER_ARN=arn:aws:bedrock-agentcore:us-east-1:ACCOUNT_ID:runtime/strands_loop_researcher-1yS5ob57T4 JUDGE_ARN=arn:aws:bedrock-agentcore:us-east-1:ACCOUNT_ID:runtime/strands_loop_judge-rmQ1DbAByq CONTENT_BUILDER_ARN=arn:aws:bedrock-agentcore:us-east-1:ACCOUNT_ID:runtime/strands_loop_content_builder-GP4g7J6g7w JUDGE_ARN=arn:aws:bedrock-agentcore:us-east-1:ACCOUNT_ID:runtime/strands_loop_fail_judge-tXGrKwCtXA python3 orchestrator.py Curling
+status=Status.COMPLETED total_s=22.5 order=['researcher', 'judge', 'researcher', 'judge', 'researcher', 'judge']
+  researcher          7.7 s
+  judge               3.8 s  round=1 verdict=fail reply='```json\n{"status": "fail", "feedback": "Add more detail on the rules."}\n```'
+  researcher          4.2 s
+  judge               0.6 s  round=2 verdict=fail reply='```json\n{"status": "fail", "feedback": "Add more detail on the rules."}\n```'
+  researcher          4.4 s
+  judge               1.1 s  round=3 verdict=fail reply='{"status": "fail", "feedback": "Add more detail on the rules."}'
+
+(no course: the judge never passed the research)

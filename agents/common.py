@@ -22,14 +22,20 @@ def model() -> BedrockModel:
 
 
 def serve(agent: Agent, port: int) -> None:
-    """Serve the agent over A2A on localhost:`port`, at the root, with a /ping health check."""
+    """Serve the agent over A2A at the root, with a /ping health check.
+
+    Locally: 127.0.0.1:`port`. On AgentCore Runtime the deploy sets HOST=0.0.0.0, AGENT_PORT=9000
+    and PUBLIC_URL to the runtime's invocation URL, which the agent card advertises to callers.
+    """
     import uvicorn
     from strands.multiagent.a2a import A2AServer
 
+    host = os.environ.get("HOST", "127.0.0.1")
+    port = int(os.environ.get("AGENT_PORT", port))
     public_url = os.environ.get("PUBLIC_URL", f"http://localhost:{port}/")
     server = A2AServer(
         agent=agent,
-        host="127.0.0.1",
+        host=host,
         port=port,
         http_url=public_url,
         serve_at_root=True,
@@ -40,4 +46,4 @@ def serve(agent: Agent, port: int) -> None:
     def ping():
         return {"status": "Healthy"}
 
-    uvicorn.run(app, host="127.0.0.1", port=port)
+    uvicorn.run(app, host=host, port=port)
