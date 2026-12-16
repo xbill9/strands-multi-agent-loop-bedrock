@@ -1,0 +1,26 @@
+# Researcher agent card, fetched with SigV4 by the web app on ECS during the turducken run (web app log, 2026-12-16)
+{
+  "capabilities": {
+    "streaming": true
+  },
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "description": "Gathers information on a topic using web search.",
+  "name": "researcher",
+  "preferredTransport": "JSONRPC",
+  "protocolVersion": "0.3.0",
+  "skills": [
+    {
+      "description": "Search Wikipedia and return the lead section of the best-matching articles with their URLs.",
+      "id": "web_search",
+      "name": "web_search",
+      "tags": []
+    }
+  ],
+  "url": "https://bedrock-agentcore.us-east-1.amazonaws.com/runtimes/arn%3Aaws%3Abedrock-agentcore%3Aus-east-1%3AACCOUNT_ID%3Aruntime%2Fstrands_loop_researcher-1yS5ob57T4/invocations/",
+  "version": "0.0.1"
+}

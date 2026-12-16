@@ -8,3 +8,8 @@ status=Status.COMPLETED total_s=22.5 order=['researcher', 'judge', 'researcher',
   judge               1.1 s  round=3 verdict=fail reply='{"status": "fail", "feedback": "Add more detail on the rules."}'
 
 (no course: the judge never passed the research)
+
+# researcher log on AgentCore (/aws/bedrock-agentcore/runtimes/strands_loop_researcher-*-DEFAULT), same run, US Eastern
+14:43:00 INFO:researcher:web_search query='Curling' pages=4 secs=1.0
+14:43:07 INFO:researcher:web_search query='curling rules' pages=4 secs=0.2
+14:43:12 INFO:researcher:web_search query='curling rules' pages=4 secs=0.2

@@ -1,0 +1,26 @@
+# python3 infra/agentcore.py deploy, 2026-12-16, us-east-1, run under 'time' (first deploy: each runtime created, then updated with its own PUBLIC_URL)
+package .run/agentcore-build/agents.zip: 46.8 MB
+researcher       READY        version 2
+judge            READY        version 2
+content_builder  READY        version 2
+fail_judge       READY        version 2
+ARNs in .run/agentcore.json
+
+real	33m0.850s
+user	0m17.282s
+sys	0m1.251s
+
+
+# infra/app.sh deploy, 2026-12-16 (URL printed with a doubled scheme by that run; fixed since)
+CodeBuild strands-loop-app-build:c0c546bc-c490-489e-8f6b-2df79c6be18e
+build SUCCEEDED
+image ACCOUNT_ID.dkr.ecr.us-east-1.amazonaws.com/strands-loop-app:6e3ae78-1797450174
+https://https://st-29f547006f1c4545a3f8f6235d87bc1c.ecs.us-east-1.on.aws
+
+
+# make aws-destroy, 2026-12-16
+deleted strands-loop-app
+deleted researcher
+deleted judge
+deleted fail_judge
+deleted content_builder

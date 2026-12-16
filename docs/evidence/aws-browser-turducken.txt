@@ -1,0 +1,22 @@
+# Browser run on the ECS Express Mode web app, topic typed in the UI: turducken
+# web app log (/aws/ecs/default/strands-loop-app-*), agent cards trimmed; times US Eastern
+16:52:46 INFO:     172.31.79.57:17166 - "GET / HTTP/1.1" 200 OK
+16:52:46 INFO:     172.31.79.57:17166 - "GET /style.css HTTP/1.1" 200 OK
+16:52:46 INFO:     172.31.79.57:17178 - "GET /app.js HTTP/1.1" 200 OK
+16:52:46 INFO:     172.31.79.57:17166 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+16:52:48 INFO:     172.31.79.57:38544 - "GET /healthz HTTP/1.1" 200 OK
+16:52:52 INFO:     172.31.79.57:38550 - "POST /api/chat_stream HTTP/1.1" 200 OK
+16:52:54 INFO:httpx:HTTP Request: GET https://bedrock-agentcore.us-east-1.amazonaws.com/runtimes/arn%3Aaws%3Abedrock-agentcore%3Aus-east-1%3AACCOUNT_ID%3Aruntime%2Fstrands_loop_researcher-1yS5ob57T4/invocations/.well-known/agent-card.json "HTTP/1.1 200 OK"
+16:52:54 INFO:httpx:HTTP Request: POST https://bedrock-agentcore.us-east-1.amazonaws.com/runtimes/arn%3Aaws%3Abedrock-agentcore%3Aus-east-1%3AACCOUNT_ID%3Aruntime%2Fstrands_loop_researcher-1yS5ob57T4/invocations/ "HTTP/1.1 200 OK"
+16:52:54 INFO:a2a.client.client_task_manager:New task created with id: 62efe75d-567c-42f5-bbac-64f803c8ce61
+16:53:00 INFO:     172.31.13.97:58686 - "GET /healthz HTTP/1.1" 200 OK
+16:53:03 INFO:httpx:HTTP Request: GET https://bedrock-agentcore.us-east-1.amazonaws.com/runtimes/arn%3Aaws%3Abedrock-agentcore%3Aus-east-1%3AACCOUNT_ID%3Aruntime%2Fstrands_loop_judge-rmQ1DbAByq/invocations/.well-known/agent-card.json "HTTP/1.1 200 OK"
+16:53:04 INFO:httpx:HTTP Request: POST https://bedrock-agentcore.us-east-1.amazonaws.com/runtimes/arn%3Aaws%3Abedrock-agentcore%3Aus-east-1%3AACCOUNT_ID%3Aruntime%2Fstrands_loop_judge-rmQ1DbAByq/invocations/ "HTTP/1.1 200 OK"
+16:53:04 INFO:a2a.client.client_task_manager:New task created with id: 92f2086e-61f6-4824-af0a-cd024a99c630
+16:53:06 INFO:httpx:HTTP Request: GET https://bedrock-agentcore.us-east-1.amazonaws.com/runtimes/arn%3Aaws%3Abedrock-agentcore%3Aus-east-1%3AACCOUNT_ID%3Aruntime%2Fstrands_loop_content_builder-GP4g7J6g7w/invocations/.well-known/agent-card.json "HTTP/1.1 200 OK"
+16:53:06 INFO:httpx:HTTP Request: POST https://bedrock-agentcore.us-east-1.amazonaws.com/runtimes/arn%3Aaws%3Abedrock-agentcore%3Aus-east-1%3AACCOUNT_ID%3Aruntime%2Fstrands_loop_content_builder-GP4g7J6g7w/invocations/ "HTTP/1.1 200 OK"
+16:53:06 INFO:a2a.client.client_task_manager:New task created with id: 01f0d6b8-a619-4caa-9875-e09290444678
+16:53:10 INFO:app:rounds=1 course_chars=5647
+16:53:10 INFO:     172.31.79.57:38550 - "GET /course.html HTTP/1.1" 200 OK
+# researcher log on AgentCore
+16:52:55 INFO:researcher:web_search query='turducken' pages=4 secs=0.2
