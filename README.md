@@ -82,6 +82,10 @@ make aws-destroy         # delete the ECS service and the runtimes
 
 Scope: one region, one model, default sampling, ten runs per column on Strands 1.70.0, a2a-sdk 0.3.26 (`results/host.txt`); the AgentCore runs were driven from the same machine, so their times include the trip to us-east-1. The Gemma column is from the sibling repo's batch on its own machine.
 
+## Article
+
+- [A Strands Multi-Agent Loop on Bedrock AgentCore, With IAM Between Every Agent](https://dev.to/aws-builders/a-strands-multi-agent-loop-on-bedrock-agentcore-with-iam-between-every-agent-4m85) (dev.to, AWS Community Builders): the AWS deployment step by step; source in `docs/devto-strands-multi-agent-loop-agentcore.md`.
+
 ## Siblings
 
 - [strands-multi-agent-loop-bedrock-evals](https://github.com/xbill9/strands-multi-agent-loop-bedrock-evals): this loop scored with Strands Evals.
