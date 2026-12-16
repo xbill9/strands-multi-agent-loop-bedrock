@@ -1,0 +1,20 @@
+A course-creator loop of three Strands Agents runs on Amazon Bedrock AgentCore Runtime, one A2A runtime per agent, and its web app runs on Amazon ECS Express Mode. Every call from the web app to an agent is signed with SigV4 from the task's IAM role, and the role holds no other permission. Over ten runs the loop wrote 10 courses in a median of 18.9 seconds, and in one run the judge sent the research back for a second round.
+The agents deploy from a zip of Python code and arm64 wheels, with no container and no Docker on the build machine. The web app image is built in AWS CodeBuild. A run typed into the web app in a browser came back with a course.
+This article provides a step by step deployment guide for a Strands Agents multi-agent loop on Amazon Nova 2 Lite to Bedrock AgentCore Runtime and ECS Express Mode. The same graph, prompts and ten-run batch ran first with the agents on the local machine, which gives the comparison.
+
+Builder Center Article is here:
+https://builder.aws.com/content/3NZhORPrkU8Q3ot1m7M47dw9DDr/a-strands-multi-agent-loop-on-bedrock-agentcore-with-iam-between-every-agent
+
+Medium is here:
+https://xbill999.medium.com/a-strands-multi-agent-loop-on-bedrock-agentcore-with-iam-between-every-agent-8123ab0e9105
+
+Substack is here:
+https://xbill9.substack.com/p/a-strands-multi-agent-loop-on-bedrock
+
+Dev.to is here:
+https://dev.to/aws-builders/a-strands-multi-agent-loop-on-bedrock-agentcore-with-iam-between-every-agent-4m85
+
+Linked In is here:
+https://www.linkedin.com/feed/update/urn:li:activity:7539096879872212992/
+
+#StrandsAgents #AmazonBedrock #AgentCore #AmazonECS

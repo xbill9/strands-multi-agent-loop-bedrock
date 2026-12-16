@@ -1,0 +1,16 @@
+A Strands Multi-Agent Loop on Bedrock AgentCore, With IAM Between Every Agent
+
+Three Strands Agents A2A servers deployed to Amazon Bedrock AgentCore Runtime from a code zip, with the web app on Amazon ECS Express Mode. Every call between them is signed with SigV4. Ten runs: 10 courses, a median of 18.9 s, and the judge's loop back to the researcher ran once.
+
+What is in it:
+
+- 🟢 10 of 10 courses over ten runs, a median of 18.9 s per run.
+- 🟢 The judge's loop back to the researcher ran once and passed round 2.
+- 🟢 11 of 11 judge replies were JSON; 18 Wikipedia searches from AgentCore, none failed.
+- 🟢 The fail path stops after three rounds with no course in 22.5 s.
+
+dev.to (AWS Community Builders): https://dev.to/aws-builders/a-strands-multi-agent-loop-on-bedrock-agentcore-with-iam-between-every-agent-4m85
+AWS Builder Center: https://builder.aws.com/content/3NZhORPrkU8Q3ot1m7M47dw9DDr/a-strands-multi-agent-loop-on-bedrock-agentcore-with-iam-between-every-agent
+Medium: https://xbill999.medium.com/a-strands-multi-agent-loop-on-bedrock-agentcore-with-iam-between-every-agent-8123ab0e9105
+Substack: https://xbill9.substack.com/p/a-strands-multi-agent-loop-on-bedrock
+GitHub: https://github.com/xbill9/strands-multi-agent-loop-bedrock

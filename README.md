@@ -85,6 +85,7 @@ Scope: one region, one model, default sampling, ten runs per column on Strands 1
 ## Article
 
 - [A Strands Multi-Agent Loop on Bedrock AgentCore, With IAM Between Every Agent](https://dev.to/aws-builders/a-strands-multi-agent-loop-on-bedrock-agentcore-with-iam-between-every-agent-4m85) (dev.to, AWS Community Builders): the AWS deployment step by step; source in `docs/devto-strands-multi-agent-loop-agentcore.md`.
+  Also on [AWS Builder Center](https://builder.aws.com/content/3NZhORPrkU8Q3ot1m7M47dw9DDr/a-strands-multi-agent-loop-on-bedrock-agentcore-with-iam-between-every-agent), [Medium](https://xbill999.medium.com/a-strands-multi-agent-loop-on-bedrock-agentcore-with-iam-between-every-agent-8123ab0e9105), [Substack](https://xbill9.substack.com/p/a-strands-multi-agent-loop-on-bedrock) and [LinkedIn](https://www.linkedin.com/pulse/strands-multi-agent-loop-bedrock-agentcore-iam-between-william-mclean-pqabc/).
 
 ## Siblings
 
