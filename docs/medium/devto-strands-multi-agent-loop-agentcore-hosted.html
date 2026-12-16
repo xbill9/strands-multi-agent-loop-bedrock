@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>A Strands Multi-Agent Loop on Bedrock AgentCore, With IAM Between Every Agent</title>
+  <meta name="description" content="Three Strands Agents A2A servers deployed to Amazon Bedrock AgentCore Runtime from a code zip, with the web app on Amazon ECS Express Mode. Every call between them is signed with SigV4. Ten runs: 10 courses, a median of 18.9 s, and the judge&#x27;s loop back to the researcher ran once." />
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <style>
+    body{font-family:-apple-system,'Segoe UI',Roboto,'Liberation Sans',Arial,sans-serif;
+         font-size:18px;line-height:1.58;max-width:42em;color:#242424;}
+    h1,h2,h3,h4{font-weight:700;line-height:1.25;margin-top:1.8em;}
+    h4{font-size:1.25em;}
+    img{max-width:100%;height:auto;display:block;margin:1.6em 0;}
+    pre{background:#f7f7f7;border:1px solid #e6e6e6;border-radius:4px;
+        padding:12px 14px;overflow-x:auto;font-size:14px;line-height:1.45;}
+    code{font-family:'Liberation Mono',Menlo,Consolas,monospace;}
+    :not(pre)>code{background:#f2f2f2;padding:1px 5px;border-radius:3px;font-size:.9em;}
+    blockquote{border-left:3px solid #ddd;margin-left:0;padding-left:1em;color:#555;}
+    hr{border:0;border-top:1px solid #e6e6e6;margin:2.4em 0;}
+  </style>
+</head>
+<body>
+<p>A course-creator loop of three Strands Agents runs on Amazon Bedrock
+AgentCore Runtime, one A2A runtime per agent, and its web app runs on
+Amazon ECS Express Mode. Every call from the web app to an agent is
+signed with SigV4 from the task's IAM role, and the role holds no other
+permission. Over ten runs the loop wrote 10 courses in a median of 18.9
+seconds, and in one run the judge sent the research back for a second
+round.</p>
+<figure><img src="https://raw.githubusercontent.com/xbill9/strands-multi-agent-loop-bedrock/main/docs/medium/img/devto-cover.3123ae40.jpg" alt="A Strands Multi-Agent Loop on Bedrock AgentCore, With IAM Between Every Agent" /></figure>
+<p>The agents deploy from a zip of Python code and arm64 wheels, with no
+container and no Docker on the build machine. The web app image is built
+in AWS CodeBuild. A run typed into the web app in a browser came back
+with a course.</p>
+<p>This article provides a step by step deployment guide for a Strands
+Agents multi-agent loop on Amazon Nova 2 Lite to Bedrock AgentCore
+Runtime and ECS Express Mode. The same graph, prompts and ten-run batch
+ran first with the agents on the local machine, which gives the
+comparison.</p>
+<p><a
+href="https://github.com/xbill9/strands-multi-agent-loop-bedrock">https://github.com/xbill9/strands-multi-agent-loop-bedrock</a></p>
+<hr />
+<h4 id="the-findings">The Findings</h4>
+<p><strong>AgentCore runs a Strands A2A server as it is.</strong> Each
+agent is Strands' own <code>A2AServer</code>, bound to
+<code>0.0.0.0:9000</code> at the root path with a <code>/ping</code>
+route. The only additions are three environment variables set by the
+deploy.</p>
+<p><strong>The agent card has to name the runtime's URL.</strong>
+Strands' <code>A2AAgent</code> sends its messages to the URL in the card
+it fetches. Each runtime is created, then updated with its own
+invocation URL as <code>PUBLIC_URL</code>, and the card served on AWS
+advertises it.</p>
+<p><strong>IAM is the whole credential story.</strong> The web app's
+task role may call <code>InvokeAgentRuntime</code> and
+<code>GetAgentCard</code> on three runtime ARNs. It has no Bedrock
+permission; the agents' own execution role calls Nova 2 Lite.</p>
+<p><strong>The loop runs the same on AWS.</strong> 10 of 10 courses,
+every judge reply JSON, every run searched Wikipedia from inside
+AgentCore. The median run took 18.9 s against 12.4 s with the agents on
+the local machine.</p>
+<ul>
+<li>🟢 A code zip of 46.8 MB deploys an agent: no container, no local
+Docker.</li>
+<li>🟢 The fail path stops after three rounds with no course, on
+AgentCore, in 22.5 s.</li>
+<li>🟢 A topic typed into the web app in a browser produced a course of
+5,647 characters.</li>
+<li>⚠️ Creating four runtimes, each followed by the update that sets its
+URL, took 33 minutes.</li>
+</ul>
+<hr />
+<h4 id="at-this-point-you-should-have">At This Point You Should
+Have…</h4>
+<ul>
+<li>An AWS account with Bedrock access to Amazon Nova 2 Lite in
+us-east-1, and <code>aws login</code></li>
+<li><code>python3</code> with <code>strands-agents[a2a]</code> 1.70.0
+and <code>a2a-sdk</code> 0.3.26 (<code>make install</code>, no
+virtualenv)</li>
+<li>The two IAM roles ECS Express Mode uses,
+<code>ecsTaskExecutionRole</code> and
+<code>ecsInfrastructureRoleForExpressServices</code></li>
+<li><code>zip</code>; no Docker, Node or AgentCore CLI is needed</li>
+<li>A clone of <a
+href="https://github.com/xbill9/strands-multi-agent-loop-bedrock">strands-multi-agent-loop-bedrock</a></li>
+</ul>
+<hr />
+<h4 id="step-1--the-loop">Step 1 — The Loop</h4>
+<p>Three agents and a graph. The researcher searches Wikipedia, the
+judge returns a JSON verdict on the research, and the content builder
+writes the course once the judge passes. A failed verdict sends the
+research back to the researcher, at most three rounds:</p>
+<pre class="plaintext"><code>researcher -&gt; judge --fail--&gt; researcher   (at most MAX_ROUNDS rounds)
+              judge --pass--&gt; content_builder &lt;--pass-- researcher</code></pre>
+<p>The orchestrator is a Strands <code>Graph</code> whose nodes are
+<code>A2AAgent</code>s, one per agent server. Locally the servers listen
+on <code>:8201</code> to <code>:8203</code> and the web app on
+<code>:8200</code>:</p>
+<pre class="plaintext"><code>$ cat results/host.txt
+Python 3.14.11
+a2a-sdk                                  0.3.26
+boto3                                    1.45.0
+botocore                                 1.45.0
+fastapi                                  0.136.3
+httpx                                    0.29.0
+strands-agents                           1.70.0
+uvicorn                                  0.54.0
+aws-cli/2.44.1 Python/3.14.10 Linux/7.4.0-rc7-xbill-hsw+ exe/x86_64.debian
+model us.amazon.nova-2-lite-v1:0 region us-east-1</code></pre>
+<hr />
+<h4 id="step-2--serving-an-agent-the-way-agentcore-expects">Step 2 —
+Serving an Agent the Way AgentCore Expects</h4>
+<p>AgentCore's A2A contract is a server on <code>0.0.0.0</code>, port
+9000, at the root path, with <code>GET /ping</code> answering
+<code>{"status": "Healthy"}</code>. Strands' <code>A2AServer</code>
+already serves at the root, so <code>serve()</code> reads its host, port
+and public URL from the environment and keeps the local defaults:</p>
+<pre class="python"><code>host = os.environ.get(&quot;HOST&quot;, &quot;127.0.0.1&quot;)
+port = int(os.environ.get(&quot;AGENT_PORT&quot;, port))
+public_url = os.environ.get(&quot;PUBLIC_URL&quot;, f&quot;http://localhost:{port}/&quot;)
+server = A2AServer(
+    agent=agent,
+    host=host,
+    port=port,
+    http_url=public_url,
+    serve_at_root=True,
+)
+app = server.to_fastapi_app()
+ 
+@app.get(&quot;/ping&quot;)
+def ping():
+    return {&quot;status&quot;: &quot;Healthy&quot;}</code></pre>
+<p><code>make local</code> runs the same files on the local machine with
+nothing set.</p>
+<hr />
+<h4 id="step-3--packaging-without-a-container">Step 3 — Packaging
+Without a Container</h4>
+<p>AgentCore's direct code deployment runs a Python file from a zip in
+S3. The runtime is arm64, so the dependencies go in as aarch64 wheels
+for Python 3.14, which pip fetches from an x86 machine with
+<code>--platform</code>:</p>
+<pre class="bash"><code>python3 -m pip install --target pkg \
+  --platform manylinux2014_aarch64 --platform manylinux_2_28_aarch64 \
+  --implementation cp --python-version 3.14 --only-binary=:all: \
+  &#39;strands-agents[a2a]==1.70.0&#39; &#39;a2a-sdk[http-server]==0.3.26&#39; boto3 &#39;botocore[crt]&#39; httpx uvicorn</code></pre>
+<p><code>infra/agentcore.py</code> copies <code>agents/*.py</code> and
+the always-fail judge beside them, with no <code>__pycache__</code> and
+every file at mode 644. One zip serves all four runtimes; each runtime
+names its own entry file:</p>
+<pre class="plaintext"><code>package .run/agentcore-build/agents.zip: 46.8 MB</code></pre>
+<hr />
+<h4 id="step-4--creating-the-runtimes">Step 4 — Creating the
+Runtimes</h4>
+<p>One boto3 call per agent, <code>bedrock-agentcore-control</code>
+<code>create_agent_runtime</code>. With no
+<code>authorizerConfiguration</code>, inbound calls are authenticated
+with IAM:</p>
+<pre class="python"><code>spec = dict(
+    agentRuntimeArtifact={
+        &quot;codeConfiguration&quot;: {
+            &quot;code&quot;: {&quot;s3&quot;: {&quot;bucket&quot;: BUCKET, &quot;prefix&quot;: key}},
+            &quot;runtime&quot;: &quot;PYTHON_3_14&quot;,
+            &quot;entryPoint&quot;: [entry],
+        }
+    },
+    roleArn=role_arn,
+    networkConfiguration={&quot;networkMode&quot;: &quot;PUBLIC&quot;},
+    protocolConfiguration={&quot;serverProtocol&quot;: &quot;A2A&quot;},
+    environmentVariables=env,
+)</code></pre>
+<p><code>env</code> holds <code>HOST=0.0.0.0</code>,
+<code>AGENT_PORT=9000</code>, the model ID and the region.
+<code>PUBLIC</code> network mode gives the researcher its route to the
+Wikipedia API.</p>
+<p>The execution role trusts
+<code>bedrock-agentcore.amazonaws.com</code> for this account only, and
+allows three things: <code>bedrock:InvokeModel</code> on Nova 2 Lite and
+its <code>us.</code> inference profile, CloudWatch Logs in us-east-1,
+and <code>s3:GetObject</code> on the code bucket.</p>
+<pre class="plaintext"><code>$ time python3 infra/agentcore.py deploy
+package .run/agentcore-build/agents.zip: 46.8 MB
+researcher       READY        version 2
+judge            READY        version 2
+content_builder  READY        version 2
+fail_judge       READY        version 2
+ARNs in .run/agentcore.json
+ 
+real    33m0.850s</code></pre>
+<hr />
+<h4 id="step-5--the-agent-card-names-the-runtime">Step 5 — The Agent
+Card Names the Runtime</h4>
+<p>A runtime's A2A address is the AgentCore endpoint with the whole ARN
+percent-encoded and a trailing slash:</p>
+<pre class="python"><code>def runtime_url(arn: str) -&gt; str:
+    region = arn.split(&quot;:&quot;)[3]
+    return f&quot;https://bedrock-agentcore.{region}.amazonaws.com/runtimes/{quote(arn, safe=&#39;&#39;)}/invocations/&quot;</code></pre>
+<p>The ARN exists only after <code>create_agent_runtime</code> returns,
+so the deploy creates each runtime, waits for <code>READY</code>, and
+updates it with <code>PUBLIC_URL</code> set to that address. Version 2
+of each runtime is that update. The researcher's card, as the web app
+fetched it on AWS:</p>
+<pre class="json"><code>{
+  &quot;description&quot;: &quot;Gathers information on a topic using web search.&quot;,
+  &quot;name&quot;: &quot;researcher&quot;,
+  &quot;preferredTransport&quot;: &quot;JSONRPC&quot;,
+  &quot;protocolVersion&quot;: &quot;0.3.0&quot;,
+  &quot;url&quot;: &quot;https://bedrock-agentcore.us-east-1.amazonaws.com/runtimes/arn%3Aaws%3Abedrock-agentcore%3Aus-east-1%3AACCOUNT_ID%3Aruntime%2Fstrands_loop_researcher-1yS5ob57T4/invocations/&quot;,
+  &quot;version&quot;: &quot;0.0.1&quot;
+}</code></pre>
+<hr />
+<h4 id="step-6--signing-every-a2a-call">Step 6 — Signing Every A2A
+Call</h4>
+<p>Every request to the runtime, the card <code>GET</code> included,
+carries a SigV4 signature for the <code>bedrock-agentcore</code>
+service. <code>agents/agentcore.py</code> is an <code>httpx.Auth</code>
+that signs with whatever credentials boto3 finds: <code>aws login</code>
+on a laptop, the task role on ECS.</p>
+<pre class="python"><code>class SigV4(httpx.Auth):
+    requires_request_body = True
+ 
+    def auth_flow(self, request: httpx.Request):
+        creds = self.session.get_credentials().get_frozen_credentials()
+        headers = {k: v for k, v in request.headers.items() if k.lower() in SIGNED}
+        aws = AWSRequest(method=request.method, url=str(request.url), data=request.content, headers=headers)
+        SigV4Auth(creds, SERVICE, self.region).add_auth(aws)
+        for name in (&quot;Authorization&quot;, &quot;X-Amz-Date&quot;, &quot;X-Amz-Security-Token&quot;):
+            if name in aws.headers:
+                request.headers[name] = aws.headers[name]
+        yield request</code></pre>
+<p><code>SIGNED</code> holds <code>host</code>,
+<code>content-type</code> and the runtime session header, the headers
+httpx leaves alone between signing and sending. The client sets
+<code>X-Amzn-Bedrock-AgentCore-Runtime-Session-Id</code> to a fresh UUID
+per agent per graph run, so the rounds of one run reuse a warm
+session.</p>
+<p><code>RESEARCHER_ARN</code>, <code>JUDGE_ARN</code> and
+<code>CONTENT_BUILDER_ARN</code> switch the orchestrator from
+<code>localhost</code> to the runtimes. The graph itself is
+unchanged.</p>
+<hr />
+<h4 id="step-7--the-fail-path-on-agentcore">Step 7 — The Fail Path on
+AgentCore</h4>
+<p>The fourth runtime is a judge that fails everything. Pointing
+<code>JUDGE_ARN</code> at it runs the loop to its limit:</p>
+<pre class="plaintext"><code>$ make aws-test-fail
+status=Status.COMPLETED total_s=22.5 order=[&#39;researcher&#39;, &#39;judge&#39;, &#39;researcher&#39;, &#39;judge&#39;, &#39;researcher&#39;, &#39;judge&#39;]
+  researcher          7.7 s
+  judge               3.8 s  round=1 verdict=fail reply=&#39;```json\n{&quot;status&quot;: &quot;fail&quot;, &quot;feedback&quot;: &quot;Add more detail on the rules.&quot;}\n```&#39;
+  researcher          4.2 s
+  judge               0.6 s  round=2 verdict=fail reply=&#39;```json\n{&quot;status&quot;: &quot;fail&quot;, &quot;feedback&quot;: &quot;Add more detail on the rules.&quot;}\n```&#39;
+  researcher          4.4 s
+  judge               1.1 s  round=3 verdict=fail reply=&#39;{&quot;status&quot;: &quot;fail&quot;, &quot;feedback&quot;: &quot;Add more detail on the rules.&quot;}&#39;
+ 
+(no course: the judge never passed the research)</code></pre>
+<p>The researcher's log on AgentCore shows the judge's feedback reaching
+the search:</p>
+<pre class="plaintext"><code>INFO:researcher:web_search query=&#39;Curling&#39; pages=4 secs=1.0
+INFO:researcher:web_search query=&#39;curling rules&#39; pages=4 secs=0.2
+INFO:researcher:web_search query=&#39;curling rules&#39; pages=4 secs=0.2</code></pre>
+<hr />
+<h4 id="step-8--ten-runs-against-agentcore">Step 8 — Ten Runs Against
+AgentCore</h4>
+<p>The local batch's five topics, twice each, from the same machine
+against the runtimes:</p>
+<pre class="plaintext"><code>$ make aws-batch; python3 eval/summary.py results/aws-batch.jsonl
+runs: 10  env: a2a-sdk 0.3.26, boto3 1.45.0, model us.amazon.nova-2-lite-v1:0, strands-agents 1.70.0
+course written: 10 of 10
+remote failures: 0 of 10
+rounds per run: {1: 9, 2: 1}
+passed in round 1: 9 of 10
+judge replies with a JSON verdict: 11 of 11
+verdicts: pass 10 of 11, fail 1 of 11, error 0 of 11
+researcher calls: 11, web_search calls: 18, runs with no search: 0
+failed web_search calls: 0
+course has one H1 first: 10 of 10
+course H2 sections: min 5, max 12
+course characters: min 4297, median 7063.5, max 11327
+total s per run: min 14.5, median 18.9, max 34.5
+researcher s per call: n 11, min 4.1, median 6.3, max 14.2
+judge s per call: n 11, min 1.4, median 2.8, max 3.8
+content_builder s per call: n 10, min 5.9, median 7.8, max 14.4</code></pre>
+<p>The loop back to the researcher ran once. Curling, second repeat,
+failed round 1:</p>
+<pre class="plaintext"><code>{&quot;status&quot;:&quot;fail&quot;,&quot;feedback&quot;:&quot;The provided information gives a basic overview of curling as a sport but lacks specific elements required to develop a high-quality course. Key missing components include:\n\n1. **Learning Objectives**: ...</code></pre>
+<p>The researcher searched eight more times for course design and
+curriculum, the judge passed round 2, and the course came out at 9,851
+characters in 34.5 s. The other nine runs passed round 1.</p>
+<hr />
+<h4 id="mag_right-tip-count-from-the-logs-the-agent-writes">🔎 Tip:
+Count From the Logs the Agent Writes</h4>
+<p>On AgentCore the researcher's log lines go to CloudWatch, in
+<code>/aws/bedrock-agentcore/runtimes/&lt;runtime id&gt;-DEFAULT</code>.
+The batch records each run's start and end time and reads the
+<code>web_search</code> lines in that window with
+<code>filter_log_events</code>, after a 30-second wait for the logs to
+arrive.</p>
+<p>A window holds every call to that runtime, from any caller. One
+search in the Curling run's window,
+<code>'history of the bicycle'</code>, came two seconds after a web app
+request on another runtime session, and the record lists it as excluded
+with that reason.</p>
+<hr />
+<h4 id="step-9--the-web-app-on-ecs-express-mode">Step 9 — The Web App on
+ECS Express Mode</h4>
+<p>The web app is the FastAPI server and the same graph, so it calls the
+runtimes exactly as the terminal does. The image is
+<code>python:3.14-slim</code> from the ECR Public mirror of Docker Hub's
+official images:</p>
+<pre class="dockerfile"><code>FROM public.ecr.aws/docker/library/python:3.14-slim
+RUN pip install --no-cache-dir &#39;strands-agents[a2a]&gt;=1.70.0&#39; &#39;a2a-sdk&gt;=0.3.26,&lt;0.4&#39; boto3 fastapi httpx uvicorn
+WORKDIR /srv
+COPY agents agents
+COPY app app
+ENV HOST=0.0.0.0 PORT=8080 PYTHONUNBUFFERED=1
+WORKDIR /srv/app
+EXPOSE 8080
+CMD [&quot;python3&quot;, &quot;main.py&quot;]</code></pre>
+<p><code>infra/app.sh</code> zips the source to S3, and a CodeBuild
+project with privileged mode builds and pushes it to ECR. Then one call
+creates the service, with the three runtime ARNs in the environment:</p>
+<pre class="bash"><code>aws ecs create-express-gateway-service --region &quot;$REGION&quot; --service-name &quot;$SERVICE&quot; \
+  --execution-role-arn &quot;arn:aws:iam::$ACCOUNT:role/ecsTaskExecutionRole&quot; \
+  --infrastructure-role-arn &quot;arn:aws:iam::$ACCOUNT:role/ecsInfrastructureRoleForExpressServices&quot; \
+  --task-role-arn &quot;arn:aws:iam::$ACCOUNT:role/$TASK_ROLE&quot; \
+  --health-check-path /healthz --cpu 512 --memory 1024 \
+  --scaling-target &#39;{&quot;minTaskCount&quot;:1,&quot;maxTaskCount&quot;:1}&#39; \
+  --primary-container &quot;$container&quot;</code></pre>
+<p>The task role's one policy:</p>
+<pre class="json"><code>{&quot;Effect&quot;: &quot;Allow&quot;,
+ &quot;Action&quot;: [&quot;bedrock-agentcore:InvokeAgentRuntime&quot;, &quot;bedrock-agentcore:GetAgentCard&quot;],
+ &quot;Resource&quot;: [&quot;&lt;researcher ARN&gt;&quot;, &quot;&lt;researcher ARN&gt;/*&quot;, &quot;&lt;judge ARN&gt;&quot;, &quot;&lt;judge ARN&gt;/*&quot;,
+              &quot;&lt;content builder ARN&gt;&quot;, &quot;&lt;content builder ARN&gt;/*&quot;]}</code></pre>
+<p>The <code>/*</code> entries cover
+<code>&lt;runtime ARN&gt;/runtime-endpoint/DEFAULT</code>, which
+AgentCore checks as well as the bare ARN.</p>
+<p>Express Mode returns an HTTPS URL on
+<code>*.ecs.us-east-1.on.aws</code> behind a load balancer. The
+streaming endpoint, driven with curl on the bicycle topic, answered in
+22.3 s. Each NDJSON line's type, length and opening:</p>
+<pre class="plaintext"><code>progress 50 🔍 Researcher is gathering information... (round 1)
+progress 44 ⚖️ Judge is evaluating findings... (round 1)
+progress 22 ⚖️ Judge verdict: pass
+progress 43 ✍️ Content Builder is writing the course...
+result 7966 # The History of the Bicycle |  | ## Course Overview   | This course offers a deep div</code></pre>
+<hr />
+<h4 id="step-10--through-the-browser">Step 10 — Through the Browser</h4>
+<p>"turducken", typed into the web app's form in a browser. The web
+app's log shows each agent's card fetched and its message sent, all
+signed by the task role (ARNs shortened, the judge's and builder's card
+fetches left out):</p>
+<pre class="plaintext"><code>16:52:52 INFO:     172.31.79.57:38550 - &quot;POST /api/chat_stream HTTP/1.1&quot; 200 OK
+16:52:54 INFO:httpx:HTTP Request: GET https://bedrock-agentcore.us-east-1.amazonaws.com/runtimes/...strands_loop_researcher-1yS5ob57T4/invocations/.well-known/agent-card.json &quot;HTTP/1.1 200 OK&quot;
+16:52:54 INFO:httpx:HTTP Request: POST https://bedrock-agentcore.us-east-1.amazonaws.com/runtimes/...strands_loop_researcher-1yS5ob57T4/invocations/ &quot;HTTP/1.1 200 OK&quot;
+16:53:03 INFO:httpx:HTTP Request: POST https://bedrock-agentcore.us-east-1.amazonaws.com/runtimes/...strands_loop_judge-rmQ1DbAByq/invocations/ &quot;HTTP/1.1 200 OK&quot;
+16:53:06 INFO:httpx:HTTP Request: POST https://bedrock-agentcore.us-east-1.amazonaws.com/runtimes/...strands_loop_content_builder-GP4g7J6g7w/invocations/ &quot;HTTP/1.1 200 OK&quot;
+16:53:10 INFO:app:rounds=1 course_chars=5647
+16:53:10 INFO:     172.31.79.57:38550 - &quot;GET /course.html HTTP/1.1&quot; 200 OK</code></pre>
+<p>And the researcher's log on AgentCore, at the same moment:</p>
+<pre class="plaintext"><code>16:52:55 INFO:researcher:web_search query=&#39;turducken&#39; pages=4 secs=0.2</code></pre>
+<p>The course page opened at 16:53:10, 18 seconds after the request by
+the log's clock.</p>
+<hr />
+<h4 id="step-11--teardown">Step 11 — Teardown</h4>
+<pre class="plaintext"><code>$ make aws-destroy
+deleted strands-loop-app
+deleted researcher
+deleted judge
+deleted fail_judge
+deleted content_builder</code></pre>
+<p>The code bucket, the ECR repository and the CodeBuild project go with
+<code>aws s3 rb --force</code>,
+<code>aws ecr delete-repository --force</code> and
+<code>aws codebuild delete-project</code>. The IAM roles cost nothing
+and stay for the next deploy.</p>
+<hr />
+<h4 id="compare-and-contrast">Compare and Contrast</h4>
+<p>The same ten runs, Nova 2 Lite in both, driven from the same
+machine:</p>
+<p><img src="https://raw.githubusercontent.com/xbill9/strands-multi-agent-loop-bedrock/main/docs/medium/img/devto-strands-multi-agent-loop-agentcore-table-1.png"
+alt="Table: Agents on this machine, Agents on AgentCore" /></p>
+<ul>
+<li><strong>Agents on this machine.</strong> 🟢 Fastest: a median run of
+12.4 s. ⚠️ Every agent runs on one machine with one set of AWS
+credentials. ⚠️ The judge passed all ten on round 1, so the loop back
+never ran.</li>
+<li><strong>Agents on AgentCore.</strong> 🟢 Each agent is its own
+runtime with its own role, reachable only with IAM. 🟢 The web app holds
+no Bedrock permission. ⚠️ Each call to an agent takes 1.6 s to 1.8 s
+longer at the median (the differences of the medians above). ⚠️ A first
+deploy of four runtimes takes 33 minutes.</li>
+</ul>
+<hr />
+<h4 id="so-which-one">So, Which One?</h4>
+<p>For a loop that people use from a web page, AgentCore for the agents
+and ECS Express Mode for the web app. Each agent gets its own role and
+its own log group, the web app can reach three ARNs and nothing else,
+and no container image is built for the agents.</p>
+<p>The local setup stays the place to change prompts and run the batch:
+12.4 s a run, and no deploy between edits. The same files run in both,
+switched by three environment variables.</p>
+<hr />
+<h4 id="summary">Summary</h4>
+<p>The goal of this article was to deploy a Strands Agents multi-agent
+loop to AWS with IAM as the only credential between its parts. The key
+to the solution was AgentCore Runtime's A2A protocol, which serves
+Strands' own <code>A2AServer</code> from a code zip, an agent card that
+names the runtime's URL, and a SigV4-signed httpx client in the caller.
+The AgentCore results were:</p>
+<ul>
+<li>🟢 10 of 10 courses over ten runs, a median of 18.9 s per run.</li>
+<li>🟢 The judge's loop back to the researcher ran once and passed round
+2.</li>
+<li>🟢 11 of 11 judge replies were JSON; 18 Wikipedia searches from
+AgentCore, none failed.</li>
+<li>🟢 The fail path stops after three rounds with no course in 22.5
+s.</li>
+<li>🟢 The web app on ECS Express Mode wrote a course for a topic typed
+in a browser.</li>
+<li>⚠️ Each agent call takes longer than on the local machine; the
+median run grows from 12.4 s to 18.9 s.</li>
+<li>⚠️ A first deploy of four runtimes took 33 minutes.</li>
+</ul>
+<p>Scope: one region (us-east-1), one model
+(<code>us.amazon.nova-2-lite-v1:0</code>) at default sampling, Strands
+Agents 1.70.0 and a2a-sdk 0.3.26, ten runs per column on 2026-12-16.
+Both batches were driven from the same machine outside AWS, so the
+AgentCore times include the trip to us-east-1 and back for every call.
+The web app ran as one task of 0.5 vCPU and 1 GB; one curl run and one
+browser run went through it, and its load was not measured.</p>
+<p>The strategy for deploying a Strands Agents multi-agent loop to
+Bedrock AgentCore Runtime and ECS Express Mode was validated with an
+incremental step by step approach.</p>
+<hr />
+<h4 id="references">References</h4>
+<ul>
+<li><a
+href="https://github.com/xbill9/strands-multi-agent-loop-bedrock">strands-multi-agent-loop-bedrock
+on GitHub</a></li>
+<li><a
+href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-a2a.html">Deploy
+A2A servers in AgentCore Runtime</a></li>
+<li><a
+href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-a2a-protocol-contract.html">AgentCore
+A2A protocol contract</a></li>
+<li><a
+href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-code-deploy-python.html">AgentCore
+direct code deployment for Python</a></li>
+<li><a
+href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/express-service-overview.html">Amazon
+ECS Express Mode</a></li>
+<li><a
+href="https://docs.aws.amazon.com/codebuild/latest/userguide/sample-docker.html">CodeBuild
+Docker sample</a></li>
+<li><a href="https://github.com/strands-agents/sdk-python">Strands
+Agents SDK for Python</a></li>
+<li><a
+href="https://github.com/xbill9/strands-agentcore-a2a-iam">strands-agentcore-a2a-iam:
+one Strands A2A agent on AgentCore with IAM</a></li>
+</ul>
+<p>Hope you enjoyed it!</p>
+</body>
+</html>

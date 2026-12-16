@@ -1,0 +1,5 @@
+devto-aws = https://dev.to/aws-builders/a-strands-multi-agent-loop-on-bedrock-agentcore-with-iam-between-every-agent-4m85
+medium = PENDING
+builder = PENDING
+substack = PENDING
+repo = https://github.com/xbill9/strands-multi-agent-loop-bedrock
