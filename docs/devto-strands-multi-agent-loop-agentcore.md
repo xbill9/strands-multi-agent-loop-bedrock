@@ -377,7 +377,7 @@ The same ten runs, Nova 2 Lite in both, driven from the same machine:
 | Fail path, three rounds | 19.6 s | 22.5 s |
 
 - **Agents on this machine.** 🟢 Fastest: a median run of 12.4 s. ⚠️ Every agent runs on one machine with one set of AWS credentials. ⚠️ The judge passed all ten on round 1, so the loop back never ran.
-- **Agents on AgentCore.** 🟢 Each agent is its own runtime with its own role, reachable only with IAM. 🟢 The web app holds no Bedrock permission. ⚠️ Each call to an agent takes 1.6 s to 1.8 s longer at the median. ⚠️ A first deploy of four runtimes takes 33 minutes.
+- **Agents on AgentCore.** 🟢 Each agent is its own runtime with its own role, reachable only with IAM. 🟢 The web app holds no Bedrock permission. ⚠️ Each call to an agent takes 1.6 s to 1.8 s longer at the median (the differences of the medians above). ⚠️ A first deploy of four runtimes takes 33 minutes.
 
 ---
 

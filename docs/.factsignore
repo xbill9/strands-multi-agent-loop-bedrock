@@ -1,0 +1,8 @@
+# part of the bind address 0.0.0.0, not a version
+0.0.0
+# arithmetic: researcher 6.3 - 4.5 = 1.8 s, judge 2.8 - 1.2 = 1.6 s, builder 7.8 - 6.2 = 1.6 s (medians in evidence/batch-summary.txt and evidence/aws-batch-summary.txt)
+1.8 s
+# curl time_total 22.290659 in evidence/aws-ui-stream-bicycle-time.txt, rounded to one decimal
+22.3 s
+# --cpu 512 in infra/app.sh: ECS CPU units, 1024 per vCPU
+5 vCPU
